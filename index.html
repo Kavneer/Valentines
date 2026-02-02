@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+
+<style>
+  body {
+    background: white;
+    height: 100vh;
+    margin: 0;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: #ff0066;
+    z-index: 2;
+  }
+
+  button {
+    position: absolute;
+    padding: 20px 45px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  #yes {
+    background: #ff0066;
+    color: white;
+    left: 38%;
+    top: 55%;
+    font-size: 2.2rem;
+  }
+
+  #no {
+    background: white;
+    color: #ff0066;
+    border: 2px solid #ff0066;
+    left: 58%;
+    top: 55%;
+  }
+
+  #shyText {
+    position: absolute;
+    bottom: 15px;
+    font-size: 1.2rem;
+    color: #ff0066;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be My Valentine? 💘</h1>
+
+<button id="yes" onclick="yesClicked()">Yes ❤️</button>
+<button id="no">No 😢</button>
+
+<div id="shyText">The No Button is a Little Shy 🙈 😬</div>
+
+<audio id="runSound" src="https://assets.mixkit.co/sfx/preview/mixkit-cartoon-quick-jump-arcade-game-239.wav"></audio>
+<audio id="yesSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.wav"></audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const runSound = document.getElementById("runSound");
+  const yesSound = document.getElementById("yesSound");
+
+  noBtn.addEventListener("mouseover", moveButton);
+
+  function moveButton() {
+    runSound.currentTime = 0;
+    runSound.play();
+
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  }
+
+  function yesClicked() {
+    yesSound.play();
+    document.body.innerHTML = `
+      <h1 style="color:#ff0066;font-size:3rem;">OMG YES!! 💖😍</h1>
+      <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZzgxbDNkOHY0Y3VpdXdjOWdheTdkczRpdjNwenZka3JzNnR3czMyMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/bMJqfOtgVEyI2PLnaW/giphy.gif"
+           style="max-width:80%;border-radius:15px;margin-top:20px;">
+      <p style="color:#ff0066;font-size:1.5rem;">Happy Valentine’s 💘</p>
+    `;
+  }
+
+  setInterval(createHeart, 300);
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+</script>
+
+</body>
+</html>
